@@ -1,0 +1,50 @@
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Achadinhos da Day · os de hoje</title>
+<meta name="description" content="Os achadinhos que a Day Felix usa em casa, todo dia um novo.">
+<link rel="icon" href="logo.png">
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:"Segoe UI",system-ui,sans-serif;color:#3f3a33;background:linear-gradient(170deg,#fbf8f3,#f6efe7) fixed;min-height:100vh}
+.w{max-width:560px;margin:0 auto;padding:26px 18px 40px}
+header{text-align:center}
+header img{height:64px}
+.k{font-size:11px;letter-spacing:.32em;color:#5d7a52;font-weight:700;margin-top:10px}
+h1{font-family:Georgia,serif;font-weight:400;color:#a0623f;font-size:34px;line-height:1.1;margin:8px 0 4px}
+.dt{color:#7a6f62;font-size:14px}
+.card{background:#fff;border:1.5px solid #ead8cc;border-radius:22px;overflow:hidden;margin:18px 0;box-shadow:0 10px 28px rgba(63,58,51,.08)}
+.card img,.ph{width:100%;aspect-ratio:1/1;object-fit:cover;display:block;background:#f3e3d8}
+.ph{display:grid;place-items:center;font-size:72px}
+.cb{padding:16px 18px 18px}
+.cb h2{font-family:Georgia,serif;font-weight:400;font-size:22px;margin:0 0 6px}
+.cb p{margin:0 0 14px;color:#5e554b;font-size:15.5px;line-height:1.45}
+.btn{display:block;text-align:center;background:#a0623f;color:#fff;text-decoration:none;font-weight:700;padding:14px;border-radius:14px;font-size:16px}
+.btn:active{background:#8a5233}
+h3{font-family:Georgia,serif;font-weight:400;color:#a0623f;font-size:22px;margin:34px 0 4px;text-align:center}
+.sub{text-align:center;color:#7a6f62;font-size:14px;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mini{background:#fff;border:1.5px solid #ead8cc;border-radius:16px;overflow:hidden;text-decoration:none;color:#3f3a33}
+.mini img,.mini .ph{aspect-ratio:1/1;font-size:44px}
+.mini div{padding:8px 10px 10px;font-size:13px;line-height:1.3}
+.mini b{display:block;color:#a0623f;font-size:12px;margin-top:4px}
+.aviso{margin-top:28px;font-size:12.5px;color:#7a6f62;text-align:center;line-height:1.5}
+.ig{display:inline-block;margin-top:10px;color:#a0623f;font-weight:700;text-decoration:none}
+</style></head><body><div class="w">
+<header><img src="logo.png" alt="Day Felix"><div class="k">ACHADINHOS DA DAY</div><h1>Os achadinhos<br>de hoje</h1><div class="dt" id="dt"></div></header>
+<main id="hoje"></main>
+<h3>Todos os meus achadinhos</h3><div class="sub">Tudo o que eu tenho e uso aqui em casa</div>
+<div class="grid" id="todos"></div>
+<div class="aviso">Os links são de afiliada da Shopee: eu ganho uma pequena comissão, e você não paga nada a mais por isso. Obrigada por comprar pelo meu link 🤍<br><a class="ig" href="https://www.instagram.com/dayfelix.co/">@dayfelix.co</a></div>
+</div>
+<script>
+(async()=>{
+ const d=await (await fetch('produtos.json?v='+Date.now())).json();
+ const by=Object.fromEntries(d.produtos.map(p=>[p.id,p]));
+ const hoje=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Sao_Paulo'}).format(new Date());
+ document.getElementById('dt').textContent=new Intl.DateTimeFormat('pt-BR',{timeZone:'America/Sao_Paulo',weekday:'long',day:'numeric',month:'long'}).format(new Date());
+ let ids=d.agenda[hoje];
+ if(!ids||!ids.length){const n=Math.floor(Date.parse(hoje)/864e5);const L=d.produtos;ids=[L[n%L.length].id,L[(n+7)%L.length].id];}
+ const img=(p,c)=>p.foto?`<img src="${p.foto}" alt="" loading="lazy">`:`<div class="ph ${c||''}">📖</div>`;
+ document.getElementById('hoje').innerHTML=ids.map(i=>by[i]).filter(Boolean).map(p=>`<div class="card">${img(p)}<div class="cb"><h2>${p.nome}</h2><p>${p.frase}</p><a class="btn" href="${p.link}" rel="nofollow">Quero ver na Shopee</a></div></div>`).join('');
+ document.getElementById('todos').innerHTML=d.produtos.map(p=>`<a class="mini" href="${p.link}" rel="nofollow">${img(p)}<div>${p.nome}<b>Ver na Shopee →</b></div></a>`).join('');
+})();
+</script></body></html>
